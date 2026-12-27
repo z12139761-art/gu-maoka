@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>毛孩鮮食份量計算機 - GU毛咖</title>
+  <meta name="description" content="輸入毛孩體重與活動量，一秒算出每日建議熱量與 GU毛咖 鮮食推薦份量。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23d4ff2a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%230b0d10%27 font-family=%27Arial%27 font-weight=%27bold%27%3EGU%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-blob one"></div>
+    <div class="aurora-blob two"></div>
+    <div class="aurora-blob three"></div>
+  </div>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>GU毛咖</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html" class="active">份量試算</a>
+        <a href="copy.html">打卡文案</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container container-narrow">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🍲 毛孩鮮食份量計算機</h1>
+      <p class="page-subtitle">輸入毛孩體重與活動量，幫你秒算每日建議熱量、鮮食克數與最適合的 GU毛咖 招牌餐點。</p>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="surface-card">
+      <div class="form-group">
+        <label for="weight">毛孩體重（公斤）</label>
+        <input type="number" id="weight" placeholder="例如：6.5" min="0.5" max="80" step="0.1">
+      </div>
+
+      <div class="form-group">
+        <label for="activity">日常活動量</label>
+        <select id="activity">
+          <option value="1.4">一般居家（已結紮成犬 / 室內貓）</option>
+          <option value="1.6">活潑好動（每天散步或放電玩耍）</option>
+          <option value="1.2">需要減重或活動量較少</option>
+          <option value="2.0">成長期幼犬 / 幼貓</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" onclick="calculate()">開始計算能量需求 →</button>
+
+      <div id="result" class="result-panel">
+        <div class="result-grid">
+          <div class="result-stat">
+            <div class="label">每日建議熱量</div>
+            <div class="val" id="kcal-value">0 大卡</div>
+          </div>
+          <div class="result-stat">
+            <div class="label">每日鮮食約需</div>
+            <div class="val" id="gram-value">0 克</div>
+          </div>
+        </div>
+        <div class="note-text" id="recommend-meal"></div>
+        <div class="meter-bar" aria-hidden="true">
+          <div class="meter-fill" id="energy-bar"></div>
+        </div>
+        <p class="note-text">💡 鮮食約以每 100 克 130 大卡估算；若同時搭配乾糧或零食，請記得酌量減少喔！</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <strong>GU毛咖</strong> · 潮系寵物友善咖啡廳</p>
+  </footer>
+
+  <script>
+    function calculate() {
+      var weight = parseFloat(document.getElementById('weight').value);
+      var factor = parseFloat(document.getElementById('activity').value);
+
+      if (!weight || weight <= 0) {
+        alert('請先輸入正確的毛孩體重喔！');
+        return;
+      }
+
+      // 靜止能量需求 RER = 70 * (體重 ^ 0.75)
+      var rer = 70 * Math.pow(weight, 0.75);
+      var dailyKcal = Math.round(rer * factor);
+      // 鮮食平均約 130 kcal / 100g
+      var dailyGrams = Math.round((dailyKcal / 130) * 100);
+
+      document.getElementById('kcal-value').textContent = dailyKcal + ' 大卡';
+      document.getElementById('gram-value').textContent = dailyGrams + ' 克';
+
+      var rec = '';
+      if (dailyKcal < 350) {
+        rec = '🔥 推薦搭配：和風雞腿凍凍拼盤（$150）＋ 雲朵雙倍羊奶泡泡飲（$95）';
+      } else if (dailyKcal < 750) {
+        rec = '🔥 推薦搭配：炙燒鴨胸金薯能量碗（$190）＋ 能量香蕉花生凍乾脆餅（$110）';
+      } else {
+        rec = '🔥 推薦搭配：爆汁鮮鮭嫩豆腐漢堡排（$210）＋ 黃金和牛迷你肉球串（$220）';
+      }
+      document.getElementById('recommend-meal').textContent = rec;
+
+      var percent = Math.min(100, Math.max(12, Math.round((dailyKcal / 1400) * 100)));
+      document.getElementById('energy-bar').style.width = percent + '%';
+      document.getElementById('result').classList.add('show');
+    }
+  </script>
+</body>
+</html>

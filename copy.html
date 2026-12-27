@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>來店打卡分享文產生器 - GU毛咖</title>
+  <meta name="description" content="選好毛孩名字與 GU毛咖 新餐點，一鍵產生超吸睛的 IG / FB 打卡文案。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23d4ff2a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%230b0d10%27 font-family=%27Arial%27 font-weight=%27bold%27%3EGU%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-blob one"></div>
+    <div class="aurora-blob two"></div>
+    <div class="aurora-blob three"></div>
+  </div>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>GU毛咖</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">份量試算</a>
+        <a href="copy.html" class="active">打卡文案</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container container-narrow">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>✍️ IG 打卡炫文產生器</h1>
+      <p class="page-subtitle">填好毛孩的名字和今天點的招牌料理，一鍵生成最炸的 IG / Threads / FB 打卡文字。</p>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="surface-card">
+      <div class="form-group">
+        <label for="pet-name">毛孩的名字</label>
+        <input type="text" id="pet-name" placeholder="例如：麻糬、可樂、歐嚕嚕">
+      </div>
+
+      <div class="form-group">
+        <label for="food">今天點了哪一道 GU毛咖 鮮食</label>
+        <select id="food">
+          <option value="炙燒鴨胸金薯能量碗">炙燒鴨胸金薯能量碗（$190）</option>
+          <option value="爆汁鮮鮭嫩豆腐漢堡排">爆汁鮮鮭嫩豆腐漢堡排（$210）</option>
+          <option value="和風雞腿凍凍拼盤">和風雞腿凍凍拼盤（$150）</option>
+          <option value="黃金和牛迷你肉球串（3入）">黃金和牛迷你肉球串 3入（$220）</option>
+          <option value="能量香蕉花生凍乾脆餅">能量香蕉花生凍乾脆餅（$110）</option>
+          <option value="雲朵雙倍羊奶泡泡飲">雲朵雙倍羊奶泡泡飲（$95）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mood">今天的心得亮點（可自由填寫）</label>
+        <input type="text" id="mood" placeholder="例如：裝潢超炫炮超好拍，開心果巴斯克跟電光西西里都炸好吃！">
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="generateText()">產生打卡文字 ✨</button>
+        <button type="button" class="btn btn-ghost" onclick="copyText()">📋 一鍵複製</button>
+      </div>
+
+      <div class="form-group" style="margin-top:24px; margin-bottom:0;">
+        <label for="output">產生的打卡文案</label>
+        <textarea id="output" readonly placeholder="點選「產生打卡文字」後，這裡會出現可以直接貼上的爆款文案..."></textarea>
+        <div id="copy-msg" class="copy-msg"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <strong>GU毛咖</strong> · 潮系寵物友善咖啡廳</p>
+  </footer>
+
+  <script>
+    function generateText() {
+      var petName = document.getElementById('pet-name').value.trim() || '我家毛孩';
+      var food = document.getElementById('food').value;
+      var mood = document.getElementById('mood').value.trim() || '整個空間潮到不行，鮮食還完全無鹽無油吃得超安心！';
+
+      var text = '今天帶 ' + petName + ' 衝「GU毛咖」約會啦！⚡🐾\n' +
+                 '點了招牌必吃的「' + food + '」，' + petName + ' 整碗瞬間秒殺～\n' +
+                 mood + '\n\n' +
+                 '#GU毛咖 #潮系寵物友善咖啡廳 #毛孩炫食 #寵物日常 #探店打卡';
+
+      document.getElementById('output').value = text;
+      document.getElementById('copy-msg').textContent = '';
+    }
+
+    function copyText() {
+      var output = document.getElementById('output');
+      if (!output.value) {
+        alert('請先點選「產生打卡文字」喔！');
+        return;
+      }
+      navigator.clipboard.writeText(output.value).then(function () {
+        document.getElementById('copy-msg').textContent = '✅ 已經複製好了，快去 IG / Threads 貼上炫耀吧！';
+      }).catch(function () {
+        output.select();
+        document.execCommand('copy');
+        document.getElementById('copy-msg').textContent = '✅ 已經複製好了，快去貼上囉！';
+      });
+    }
+  </script>
+</body>
+</html>

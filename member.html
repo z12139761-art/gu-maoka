@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員專區 - GU毛咖</title>
+  <meta name="description" content="GU毛咖 會員專區，登入後即可建立並管理專屬的毛孩資料卡。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23d4ff2a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%230b0d10%27 font-family=%27Arial%27 font-weight=%27bold%27%3EGU%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-blob one"></div>
+    <div class="aurora-blob two"></div>
+    <div class="aurora-blob three"></div>
+  </div>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>GU毛咖</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">份量試算</a>
+        <a href="copy.html">打卡文案</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="member.html" class="active">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>👑 GU毛咖 會員專區</h1>
+      <p class="page-subtitle">註冊或登入後，就能建立你專屬的「我的毛孩」檔案（不同帳號彼此看不到喔）。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 未登入畫面 -->
+    <section id="authSection" class="surface-card">
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">會員登入</button>
+        <button type="button" id="tabRegister" class="tab-btn">註冊新帳號</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="username">帳號</label>
+            <input type="text" id="username" placeholder="請輸入帳號（至少 2 個字）" required>
+          </div>
+          <div class="form-group">
+            <label for="password">密碼</label>
+            <input type="password" id="password" placeholder="請輸入密碼（至少 4 個字）" required>
+          </div>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary">登入 →</button>
+        <div id="authMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- 已登入畫面 -->
+    <section id="memberSection" class="hidden">
+      <div class="surface-card" style="margin-bottom:24px;">
+        <div class="member-bar">
+          <div>
+            <h2>歡迎回來，<span id="currentUser"></span>！</h2>
+            <p class="page-subtitle">在這裡新增與管理你的毛孩小夥伴。</p>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost">登出</button>
+        </div>
+
+        <form id="petForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="petName">毛孩名字</label>
+              <input type="text" id="petName" placeholder="例如：麻糬" required>
+            </div>
+            <div class="form-group">
+              <label for="petSpecies">種類</label>
+              <select id="petSpecies">
+                <option value="狗狗">狗狗</option>
+                <option value="貓咪">貓咪</option>
+                <option value="其他毛孩">其他毛孩</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="petSize">體型</label>
+              <select id="petSize">
+                <option value="小型（5kg 以下）">小型（5kg 以下）</option>
+                <option value="中型（5–15kg）">中型（5–15kg）</option>
+                <option value="大型（15kg 以上）">大型（15kg 以上）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="petNotes">備註</label>
+              <input type="text" id="petNotes" placeholder="例如：怕生、不吃牛肉">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">＋ 新增毛孩</button>
+          <div id="petMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="surface-card">
+        <h2 style="margin-bottom:16px;">我的毛孩列表</h2>
+        <div id="petList" class="pet-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <strong>GU毛咖</strong> · 潮系寵物友善咖啡廳</p>
+  </footer>
+
+  <script>
+    var authMode = 'login';
+
+    var tabLogin = document.getElementById('tabLogin');
+    var tabRegister = document.getElementById('tabRegister');
+    var authSubmitBtn = document.getElementById('authSubmitBtn');
+    var authMsg = document.getElementById('authMsg');
+    var petMsg = document.getElementById('petMsg');
+    var authSection = document.getElementById('authSection');
+    var memberSection = document.getElementById('memberSection');
+    var currentUserSpan = document.getElementById('currentUser');
+    var petListEl = document.getElementById('petList');
+
+    function showMsg(el, text, isError) {
+      el.textContent = text;
+      el.className = 'status-msg ' + (isError ? 'error' : 'success');
+    }
+
+    function clearMsg(el) {
+      el.textContent = '';
+      el.className = 'status-msg';
+    }
+
+    tabLogin.addEventListener('click', function () {
+      authMode = 'login';
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      authSubmitBtn.textContent = '登入 →';
+      clearMsg(authMsg);
+    });
+
+    tabRegister.addEventListener('click', function () {
+      authMode = 'register';
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      authSubmitBtn.textContent = '🔥 註冊並登入';
+      clearMsg(authMsg);
+    });
+
+    function renderPets(pets) {
+      petListEl.innerHTML = '';
+      if (!pets || pets.length === 0) {
+        petListEl.innerHTML = '<p class="page-subtitle">目前還沒有毛孩資料，快從上方新增一筆吧！</p>';
+        return;
+      }
+      pets.forEach(function (pet) {
+        var card = document.createElement('div');
+        card.className = 'pet-item';
+
+        var info = document.createElement('div');
+        var title = document.createElement('h3');
+        title.textContent = pet.name;
+        var meta = document.createElement('p');
+        meta.className = 'pet-meta';
+        meta.textContent = pet.species + ' · ' + pet.size;
+        var notes = document.createElement('p');
+        notes.className = 'pet-meta';
+        notes.textContent = pet.notes ? '備註：' + pet.notes : '備註：無';
+
+        info.appendChild(title);
+        info.appendChild(meta);
+        info.appendChild(notes);
+
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger';
+        delBtn.textContent = '刪除';
+        delBtn.addEventListener('click', function () {
+          deletePet(pet.id);
+        });
+
+        card.appendChild(info);
+        card.appendChild(delBtn);
+        petListEl.appendChild(card);
+      });
+    }
+
+    function updateUI(data) {
+      if (data && data.loggedIn && data.user) {
+        authSection.classList.add('hidden');
+        memberSection.classList.remove('hidden');
+        currentUserSpan.textContent = data.user.username;
+        renderPets(data.pets || []);
+      } else {
+        authSection.classList.remove('hidden');
+        memberSection.classList.add('hidden');
+        currentUserSpan.textContent = '';
+        petListEl.innerHTML = '';
+      }
+    }
+
+    async function loadMe() {
+      try {
+        var res = await fetch('/api/member?action=me');
+        var data = await res.json();
+        updateUI(data);
+      } catch (err) {
+        showMsg(authMsg, '尚未連上會員資料庫。部署到 Vercel 並接好 Neon 資料庫後，就能開始註冊登入囉！', true);
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      clearMsg(authMsg);
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+
+      try {
+        var res = await fetch('/api/member', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: authMode, username: username, password: password })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          showMsg(authMsg, data.error || '操作失敗', true);
+          return;
+        }
+        document.getElementById('password').value = '';
+        updateUI(data);
+      } catch (err) {
+        showMsg(authMsg, '連線失敗，請稍後再試。', true);
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async function () {
+      await fetch('/api/member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout' })
+      });
+      updateUI({ loggedIn: false });
+    });
+
+    document.getElementById('petForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      clearMsg(petMsg);
+      var name = document.getElementById('petName').value.trim();
+      var species = document.getElementById('petSpecies').value;
+      var size = document.getElementById('petSize').value;
+      var notes = document.getElementById('petNotes').value.trim();
+
+      try {
+        var res = await fetch('/api/member', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'add_pet',
+            name: name,
+            species: species,
+            size: size,
+            notes: notes
+          })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          showMsg(petMsg, data.error || '新增失敗', true);
+          return;
+        }
+        document.getElementById('petName').value = '';
+        document.getElementById('petNotes').value = '';
+        showMsg(petMsg, '✅ 已新增毛孩資料！', false);
+        loadMe();
+      } catch (err) {
+        showMsg(petMsg, '新增失敗，請稍後再試。', true);
+      }
+    });
+
+    async function deletePet(id) {
+      clearMsg(petMsg);
+      var res = await fetch('/api/member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_pet', id: id })
+      });
+      if (res.ok) {
+        showMsg(petMsg, '已刪除毛孩資料。', false);
+        loadMe();
+      }
+    }
+
+    loadMe();
+  </script>
+</body>
+</html>

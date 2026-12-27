@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鮮食點心成分查詢 - GU毛咖</title>
+  <meta name="description" content="完整查詢 GU毛咖 6 款全新毛孩鮮食與點心的食材成分、營養特色與過敏提醒。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23d4ff2a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%230b0d10%27 font-family=%27Arial%27 font-weight=%27bold%27%3EGU%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-blob one"></div>
+    <div class="aurora-blob two"></div>
+    <div class="aurora-blob three"></div>
+  </div>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>GU毛咖</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">份量試算</a>
+        <a href="copy.html">打卡文案</a>
+        <a href="lookup.html" class="active">成分查詢</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container container-narrow">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🔍 鮮食點心成分查詢</h1>
+      <p class="page-subtitle">選擇 GU毛咖 任一款全新鮮食或點心，透明查看完整食材、營養亮點與適合毛孩對象。</p>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="surface-card">
+      <div class="form-group">
+        <label for="snack-select">請選擇要查詢的鮮食點心</label>
+        <select id="snack-select" onchange="showDetail()">
+          <option value="duck">炙燒鴨胸金薯能量碗（$190）</option>
+          <option value="salmon">爆汁鮮鮭嫩豆腐漢堡排（$210）</option>
+          <option value="chicken">和風雞腿凍凍拼盤（$150）</option>
+          <option value="wagyu">黃金和牛迷你肉球串 3入（$220）</option>
+          <option value="cookie">能量香蕉花生凍乾脆餅（$110）</option>
+          <option value="milk">雲朵雙倍羊奶泡泡飲（$95）</option>
+        </select>
+      </div>
+
+      <div id="detail-box" class="detail-box"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <strong>GU毛咖</strong> · 潮系寵物友善咖啡廳</p>
+  </footer>
+
+  <script>
+    var snacks = {
+      duck: {
+        name: '🔥 炙燒鴨胸金薯能量碗',
+        price: '$190',
+        ingredients: '國產櫻桃鴨胸肉、台灣紫心甘藷、花椰菜碎、亞麻仁籽油',
+        nutrition: '低過敏單一禽肉蛋白，紫薯富含花青素與膳食纖維，好消化又顧腸胃',
+        suitable: '全齡犬貓皆可、對雞肉或牛肉敏感的毛孩',
+        tip: '以低溫舒肥鎖住肉汁後微炙香氣，上桌前會貼心切成適口大小喔！'
+      },
+      salmon: {
+        name: '⚡ 爆汁鮮鮭嫩豆腐漢堡排',
+        price: '$210',
+        ingredients: '挪威鮭魚菲力、非基改板豆腐、紅蘿蔔末、雞蛋',
+        nutrition: '滿滿 Omega-3 與 DHA，幫助皮膚健康與毛髮柔順有光澤',
+        suitable: '全齡犬貓、換毛季或想保養亮毛的毛孩',
+        tip: '手工挑刺並蒸製軟嫩，牙口不好或高齡毛孩也能大口吃光光。'
+      },
+      chicken: {
+        name: '🆕 和風雞腿凍凍拼盤',
+        price: '$150',
+        ingredients: '去骨雞腿肉、熬煮 4 小時天然雞高湯、寒天粉、小黃瓜丁',
+        nutrition: '高含水量與天然膠質，清涼開胃、補充日常水分攝取',
+        suitable: '不愛喝水的貓咪與狗狗、天氣熱食慾不佳的毛孩',
+        tip: '常溫偏涼出餐，若腸胃較敏感可告知店員改為溫熱版本。'
+      },
+      wagyu: {
+        name: '👑 黃金和牛迷你肉球串（3入）',
+        price: '$220',
+        ingredients: '澳洲和牛瘦絞肉、青花菜末、南瓜丁、有機蛋黃',
+        nutrition: '高含量鐵質與優質動物蛋白，補充活力與維持精實肌肉',
+        suitable: '活動量大成犬、超挑嘴毛孩、慶生必點款',
+        tip: '零澱粉添加、純手工塑形烘烤；若對牛肉或蛋過敏請改選鴨胸或雞腿款。'
+      },
+      cookie: {
+        name: '能量香蕉花生凍乾脆餅',
+        price: '$110',
+        ingredients: '無木糖醇純花生醬、熟香蕉、無糖燕麥粉',
+        nutrition: '天然果糖與能量補給，香脆無負擔',
+        suitable: '狗狗獎勵零食首選（貓咪建議酌量）',
+        tip: '採用寵物專用無鹽無木糖醇花生醬製成，可剝小塊作為訓練小點。'
+      },
+      milk: {
+        name: '雲朵雙倍羊奶泡泡飲',
+        price: '$95',
+        ingredients: '純淨寵物專用羊奶粉、溫開水',
+        nutrition: '低乳糖好吸收不易軟便，補水兼補鈣',
+        suitable: '全齡犬貓、幼年及高齡毛孩',
+        tip: '現打綿密奶泡超可愛，記得先幫毛孩拍張奶油小鬍子美照！'
+      }
+    };
+
+    function showDetail() {
+      var key = document.getElementById('snack-select').value;
+      var item = snacks[key];
+      document.getElementById('detail-box').innerHTML =
+        '<div class="detail-header">' +
+          '<div class="detail-title">' + item.name + '</div>' +
+          '<div class="detail-price">' + item.price + '</div>' +
+        '</div>' +
+        '<div class="detail-row"><span class="detail-badge">主要食材</span>' + item.ingredients + '</div>' +
+        '<div class="detail-row"><span class="detail-badge">營養特色</span>' + item.nutrition + '</div>' +
+        '<div class="detail-row"><span class="detail-badge">適合對象</span>' + item.suitable + '</div>' +
+        '<div class="detail-row"><span class="detail-badge">貼心提醒</span>' + item.tip + '</div>';
+    }
+
+    showDetail();
+  </script>
+</body>
+</html>
